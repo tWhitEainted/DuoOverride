@@ -9,7 +9,9 @@ void UCPP_CustomViewportClient_FL::LayoutPlayers()
 {
 	Super::LayoutPlayers(); // let the engine do its thang (normal layout)
 	
-	const TArray<ULocalPlayer*>& Players = GetGameInstance()->GetLocalPlayers();
+	const UGameInstance* Instance = GetGameInstance();
+	if (!Instance) return;
+	const TArray<ULocalPlayer*>& Players = Instance->GetLocalPlayers();
 	
 	if (Players.Num() != 2) return; // failsafe, if there's more than 2 players (for some reason idk)
 	

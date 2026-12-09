@@ -19,5 +19,13 @@ public:
 	
 protected:
 	virtual void BeginPlay() override;
+	virtual UClass* GetDefaultPawnClassForController_Implementation(AController* Controller) override;
+
+private:
+	UPROPERTY()
+	TSubclassOf<APawn> AthletePawnClass;
+
+	UPROPERTY()
+	TSubclassOf<APawn> NerdPawnClass;
 	
 };
